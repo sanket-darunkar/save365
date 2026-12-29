@@ -82,3 +82,11 @@ The model tests cover the annual sum, flexible saving order, monthly totals, dup
 No bank accounts or payments are linked. Only account authentication and the user's logged savings amount/date are stored. Users can export CSV/JSON records or merge a valid Save365 backup into their account; conflicting dates or amounts are rejected. Protect access to backups because they contain personal savings records.
 
 Made by Sanket Darunkar.
+
+### Email confirmation troubleshooting
+
+If confirmation opens `localhost:3000`, update the project's [Authentication URL configuration](https://supabase.com/dashboard/project/xnlufyxxpyhyqdryrsfj/auth/url-configuration) to set the Site URL and an exact allowed Redirect URL to `https://sanket-darunkar.github.io/save365/`. Old confirmation links may be consumed or expired; an already-confirmed account can sign in directly, otherwise use **Resend confirmation** on the sign-in page.
+
+Optional branded confirmation/reset email HTML is in `supabase/email-templates/`. Copy each corresponding template into the Supabase Authentication Email Templates page; they use the official confirmation URL variable. Keep the confirmation and reset messages transactional. Configure verified custom SMTP for public registration; default SMTP only delivers to authorized team addresses.
+
+The app includes a creator portfolio link on the sign-in screen and dashboard without embedding marketing content in verification emails, or processing commercial transactions.
