@@ -6,6 +6,7 @@ import {AMOUNTS,GOAL,START,END,money,validDate,validateRecords,getStats,todayInd
 import './styles.css';
 
 const bands=[[1,100],[101,200],[201,300],[301,365]], months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const authRedirectUrl=()=>new URL(import.meta.env.BASE_URL,window.location.origin).href;
 const reduceMotion=()=>typeof window!=='undefined'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pct=n=>n<=0?'0%':n>=100?'100%':n.toFixed(1).replace(/\.0$/,'')+'%';
 function animateIn(root){if(!root||reduceMotion())return;const ctx=gsap.context(()=>gsap.fromTo('.fade-up',{opacity:0,y:16},{opacity:1,y:0,duration:.65,stagger:.075,ease:'power3.out',clearProps:'opacity,transform'}),root);return ()=>ctx.revert();}
@@ -18,9 +19,9 @@ function Auth({recovery,onDone}){
  async function submit(e){e.preventDefault();if(busy||!supabase)return;setBusy(true);setError('');setMessage('');
  try{
  let result;
- if(mode==='signup'){result=await supabase.auth.signUp({email,password,options:{data:{display_name:name.trim()},emailRedirectTo:window.location.origin}});if(!result.error&&!result.data.session)setMessage('Check your email to confirm your account, then sign in.');}
+ if(mode==='signup'){result=await supabase.auth.signUp({email,password,options:{data:{display_name:name.trim()},emailRedirectTo:authRedirectUrl()}});if(!result.error&&!result.data.session)setMessage('Check your email to confirm your account, then sign in.');}
  else if(mode==='signin'){result=await supabase.auth.signInWithPassword({email,password});}
- else if(mode==='forgot'){result=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});if(!result.error)setMessage('If this account exists, check your email for a reset link.');}
+ else if(mode==='forgot'){result=await supabase.auth.resetPasswordForEmail(email,{redirectTo:authRedirectUrl()});if(!result.error)setMessage('If this account exists, check your email for a reset link.');}
  else {result=await supabase.auth.updateUser({password});if(!result.error){setMessage('Password updated.');onDone();}}
  if(result?.error)throw result.error;
  }catch(err){setError(err.message||'Authentication failed. Try again.')}finally{setBusy(false)}}

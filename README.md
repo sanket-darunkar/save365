@@ -44,6 +44,17 @@ The schema in `supabase/schema.sql` was applied to the Save365 Supabase project.
 - Undo is a delete; no unrestricted update permission.
 - Records refresh on returning to the app and every 30 seconds while visible.
 
+## Deploy on GitHub Pages
+
+1. Make the repository public (GitHub Free), or use an eligible plan that supports Pages from private repositories.
+2. Go to **Settings → Pages → Build and deployment** and select **GitHub Actions** as the source.
+3. Run the **Deploy Save365 to GitHub Pages** workflow from Actions. Future pushes to main will build and publish automatically.
+4. Your project URL is expected to be `https://sanket-darunkar.github.io/save365/`.
+5. In Supabase Authentication → URL Configuration, set the site URL to this exact URL and add it as an allowed redirect URL. For local testing, add only the specific development URL you use.
+6. Configure custom SMTP with a verified sender before opening public signup, then test the full two-account authentication and savings flows. Default Supabase SMTP is intended for testing and is restricted to project-team addresses.
+
+The Pages workflow supplies only the browser-safe Supabase publishable key and project URL. Do not commit service-role keys, SMTP credentials, database passwords, or authenticated user data.
+
 ## Deploy on Vercel
 
 1. Import this GitHub repository into Vercel.
