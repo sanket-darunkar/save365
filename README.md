@@ -90,3 +90,8 @@ If confirmation opens `localhost:3000`, update the project's [Authentication URL
 Optional branded confirmation/reset email HTML is in `supabase/email-templates/`. Copy each corresponding template into the Supabase Authentication Email Templates page; they use the official confirmation URL variable. Keep the confirmation and reset messages transactional. Configure verified custom SMTP for public registration; default SMTP only delivers to authorized team addresses.
 
 The app includes a creator portfolio link on the sign-in screen and dashboard without embedding marketing content in verification emails, or processing commercial transactions.
+
+
+## Smart daily suggestions
+
+The smart pick prioritizes an unused whole-rupee amount based on the user's remaining challenge entries, average remaining amount, and calendar timing. An optional payday preference (day of month, clamped to shorter months) makes the picker prefer higher amounts shortly after payday and lighter amounts shortly before it. Payday preferences are stored in the user's own Supabase Auth profile metadata, not used for authorization. The current day's optional comfortable saving limit is a strict ceiling maintained in the UI session; no salary amount is requested. If no unused amount fits, the app shows no recommendation rather than exceeding the limit. Users can choose any available amount independently, or skip a day. Missed dates are informational and should only be filled with actual prior savings.
